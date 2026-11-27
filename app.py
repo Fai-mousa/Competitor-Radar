@@ -2,8 +2,9 @@
 
 Flow: live Google Play search -> pick app + 2-4 rivals -> scrape reviews ->
 engineer features -> benchmark two models (best Recall wins) -> competitor
-dashboard + live triage -> Gemini 2.5 Flash executive report.
+dashboard + live triage -> Gemini 3.8 Flash executive report.
 """
+import logging
 import re
 from datetime import datetime
 
@@ -263,7 +264,7 @@ def local_report(d) -> str:
 def gemini_report(d, key: str) -> str:
     from google import genai
     client = genai.Client(api_key=key)
-    return client.models.generate_content(model="gemini-2.5-flash", contents=build_prompt(d)).text
+    return client.models.generate_content(model="gemini-3.8-flash", contents=build_prompt(d)).text
 
 
 # ------------------------------------------------------------------------ app
@@ -518,6 +519,9 @@ with tab_report:
                 try:
                     ss["report"] = gemini_report(d, key) if key else local_report(d)
                 except Exception as e:
+                    logging.getLogger(__name__).exception(
+                        "Gemini request failed; showing the local summary instead"
+                    )
                     ss["report"] = local_report(d)
                     st.warning(f"Gemini request failed ({type(e).__name__}); showing the local summary instead.")
         if ss.get("report"):

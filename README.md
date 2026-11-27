@@ -12,13 +12,16 @@ Search any app, compare it with 2–4 rivals, detect critical (1–2 star) compl
 - Benchmark: Logistic Regression vs Random Forest (`random_state=42`) with Accuracy, Precision, Recall and confusion matrices; the highest-Recall model is selected automatically
 - Dashboard: `st.metric` cards, rating and complaint charts, complaint-topic heatmap
 - Live triage form: risk probability (`predict_proba`) plus recommended actions
-- Gemini 2.5 Flash executive report; downloads as TXT and cleaned CSV
+- Gemini 3.8 Flash executive report; downloads as TXT and cleaned CSV
 
 ## Run locally
 ```bash
 pip install -r requirements.txt
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # add your Gemini key
 streamlit run app.py
+```
+For Gemini reports, create `.streamlit/secrets.toml` with:
+```toml
+GEMINI_API_KEY = "your-actual-key"
 ```
 Without a key the report falls back to a local summary.
 
@@ -32,7 +35,7 @@ Without a key the report falls back to a local summary.
 app.py            # the whole app
 requirements.txt
 PROPOSAL.md       # freelance pitch (100–150 words)
-.streamlit/       # theme + secrets example
+.streamlit/       # theme + local secrets (do not commit secrets.toml)
 ```
 
 ## Design notes
